@@ -5,6 +5,7 @@ import ntpath
 import matplotlib.pyplot as plt
 
 from sklearn.utils import shuffle
+from sklearn.model_selection import train_test_split
 
 data_dir = "C:\\Users\\chris\\OneDrive - Dundalk Institute of Technology\\Year 4\\Smart Technologies\\st_ca2_Christopher_Healy\\training_data"
 num_bins = 25
@@ -19,6 +20,9 @@ def main():
     bins, centre = bin_and_plot_data(data)
     balanced_data = balance_data(data, bins)
     plot_balanced_data(balanced_data, centre)
+
+    #split data
+    X_train, X_valid, y_train, y_valid, image_paths = split_data(balanced_data)
 
 
 
@@ -72,6 +76,12 @@ def plot_balanced_data(balanced_data, centre):
     plt.bar(centre, hist, width=0.05)
     plt.plot((np.min(balanced_data['steering']), np.max(balanced_data['steering'])), (samples_per_bin, samples_per_bin))
     plt.show()
+
+def split_data():
+    image_paths, steerings = load_steering_img(data_dir + 'IMG', data)
+    X_train, X_valid, y_train, y_valid = train_test_split(image_paths, steerings, test_size=0.2, random_state=77)
+    print(f"Training samples {len(X_train)}, Validation samples {len(X_valid)}")
+    return X_train, X_valid, y_train, y_valid, image_paths
 
 if __name__ == "__main__":
     main()
