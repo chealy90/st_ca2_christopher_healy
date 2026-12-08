@@ -26,6 +26,10 @@ def main():
     print(X_train.shape)
     print(y_train.shape)
 
+    plot_validation_training_distribution(y_train, y_valid)
+
+
+
 
 
 
@@ -105,6 +109,14 @@ def load_steering_img(data_dir, data):
     steerings = np.asarray(steerings)
     
     return image_paths, steerings
+
+def plot_validation_training_distribution(y_train, y_valid):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+    axes[0].hist(y_train, bins=num_bins, width=0.05, color='blue')
+    axes[0].set_title('Training data')
+    axes[1].hist(y_valid, bins=num_bins, width=0.05, color='red')
+    axes[1].set_title('Validation data')
+    plt.show()
 
 if __name__ == "__main__":
     main()
