@@ -23,7 +23,8 @@ def main():
 
     #split data
     X_train, X_valid, y_train, y_valid, image_paths = split_data(balanced_data)
-
+    print(X_train.shape)
+    print(y_train.shape)
 
 
 
@@ -77,11 +78,33 @@ def plot_balanced_data(balanced_data, centre):
     plt.plot((np.min(balanced_data['steering']), np.max(balanced_data['steering'])), (samples_per_bin, samples_per_bin))
     plt.show()
 
-def split_data():
+def split_data(data):
     image_paths, steerings = load_steering_img(data_dir + 'IMG', data)
     X_train, X_valid, y_train, y_valid = train_test_split(image_paths, steerings, test_size=0.2, random_state=77)
     print(f"Training samples {len(X_train)}, Validation samples {len(X_valid)}")
     return X_train, X_valid, y_train, y_valid, image_paths
+
+def load_steering_img(data_dir, data):
+    image_path = []
+    steerings = []
+    correction = 0.2
+
+    for i in range(len(data)):
+        indexed_data = data.iloc[i]
+        center, left, right = indexed_data['center'], indexed_data['left'], indexed_data['right']
+        steering = float(indexed_data['steering'])
+
+        image_path.append(os.path.join(data_dir, center.strip()))
+        steerings.append(steering)
+        image_path.append(os.path.join(data_dir, left.strip()))
+        steerings.append(steering + correction)
+        image_path.append(os.path.join(data_dir, right.strip()))
+        steerings.append(steering - correction)
+
+    image_paths = np.asarray(image_path)
+    steerings = np.asarray(steerings)
+    
+    return image_paths, steerings
 
 if __name__ == "__main__":
     main()
